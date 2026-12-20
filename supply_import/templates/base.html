@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="ru">
+<head><meta charset="utf-8"><title>{% block title %}Поставки{% endblock %} - Флагман</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+<header><div class="brand">Флагман <span>учёт поставок</span></div>
+<nav>
+ <a href="{{ url_for('deliveries') }}" class="{{ 'on' if request.endpoint=='deliveries' }}">Поставки</a>
+ <a href="{{ url_for('upload') }}" class="{{ 'on' if request.endpoint=='upload' }}">Импорт накладной</a>
+ <a href="{{ url_for('import_log') }}" class="{{ 'on' if request.endpoint in ('import_log','import_detail') }}">Журнал импорта</a>
+ <a href="{{ url_for('products') }}" class="{{ 'on' if request.endpoint=='products' }}">Товары</a>
+</nav></header>
+<main>{% block content %}{% endblock %}</main>
+</body></html>

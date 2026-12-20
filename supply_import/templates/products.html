@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}Товары{% endblock %}
+{% block content %}
+<h1>Справочник товаров</h1>
+<form class="filters" method="get"><input name="q" value="{{ q }}" placeholder="Артикул, название или категория" autofocus><button>Найти</button></form>
+{% if items %}<table><tr><th>Поставщик</th><th>Артикул</th><th>Наименование</th><th>Категория</th><th>Ед.</th><th class="n">Цена</th></tr>
+{% for p in items %}<tr><td>{{ p.supplier }}</td><td>{{ p.article }}</td><td>{{ p.name }}</td><td>{{ p.category }}</td><td>{{ p.unit }}</td><td class="n">{{ '{:,.2f}'.format(p.price|float).replace(',', ' ') }}</td></tr>{% endfor %}</table>
+{% else %}<p class="empty">Ничего не найдено.</p>{% endif %}
+{% endblock %}

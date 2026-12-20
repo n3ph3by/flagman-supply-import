@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}Импорт {{ item.id }}{% endblock %}
+{% block content %}
+<h1>Импорт № {{ item.id }}: {{ item.file_name }}</h1>
+<p>{{ item.started_at }} - <span class="tag {{ 'ok' if item.status=='Загружено' else ('warn' if item.status=='Загружено с ошибками' else 'err') }}">{{ item.status }}</span>
+ Строк: {{ item.rows_total }}, загружено: {{ item.rows_ok }}, с ошибками: {{ item.rows_error }}</p>
+{% if errors %}<table class="errs"><tr><th>Строка</th><th>Ошибка</th></tr>{% for e in errors %}<tr><td>{{ e.row_no or '-' }}</td><td>{{ e.message }}</td></tr>{% endfor %}</table>
+{% else %}<p class="empty">Ошибок нет.</p>{% endif %}
+<p><a href="{{ url_for('import_log') }}">← к журналу</a></p>
+{% endblock %}

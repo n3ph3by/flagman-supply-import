@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}Журнал{% endblock %}
+{% block content %}
+<h1>Журнал импорта</h1>
+{% if items %}<table><tr><th>№</th><th>Время</th><th>Файл</th><th class="n">Строк</th><th class="n">Загружено</th><th class="n">Ошибок</th><th>Статус</th></tr>
+{% for i in items %}<tr><td><a href="{{ url_for('import_detail', import_id=i.id) }}">{{ i.id }}</a></td><td>{{ i.started_at }}</td><td>{{ i.file_name }}</td><td class="n">{{ i.rows_total }}</td><td class="n">{{ i.rows_ok }}</td><td class="n">{{ i.rows_error }}</td>
+<td><span class="tag {{ 'ok' if i.status=='Загружено' else ('warn' if i.status=='Загружено с ошибками' else 'err') }}">{{ i.status }}</span></td></tr>{% endfor %}</table>
+{% else %}<p class="empty">Импортов ещё не было.</p>{% endif %}
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}{% block title %}Импорт{% endblock %}
+{% block content %}
+<h1>Импорт накладной поставщика</h1>
+{% if too_large %}<div class="msg err">Файл больше 10 МБ. Разбейте накладную на части.</div>{% endif %}
+<form class="card" method="post" enctype="multipart/form-data">
+ <label>Поставщик<input name="supplier" list="sup" required value="{{ form.get('supplier','') }}" placeholder="название поставщика из накладной">
+ <datalist id="sup">{% for s in suppliers %}<option value="{{ s.name }}">{% endfor %}</datalist></label>
+ <div class="row2">
+ <label>№ накладной<input name="invoice_no" required value="{{ form.get('invoice_no','') }}"></label>
+ <label>Дата накладной<input type="date" name="invoice_date" required max="{{ today }}" value="{{ form.get('invoice_date','') }}"></label>
+ </div>
+ <label>Файл (.xlsx или .csv, до 10 МБ)<input type="file" name="file" accept=".xlsx,.csv" required></label>
+ <label class="chk"><input type="checkbox" name="skip_errors" {{ 'checked' if not form or form.get('skip_errors') }}> Пропускать строки с ошибками (иначе ошибка отменяет весь импорт)</label>
+ <button>Загрузить</button>
+ <p class="hint">Нужны колонки: Артикул, Наименование, Количество, Цена (Ед. изм. и Категория - по желанию). Заголовки можно называть по-разному: «Код», «Номенклатура», «Кол-во»…</p>
+</form>
+{% if result %}
+<div class="msg {{ 'ok' if result.status=='Загружено' else ('warn' if result.status=='Загружено с ошибками' else 'err') }}">
+ <b>{{ result.status }}.</b> Строк в файле: {{ result.rows_total }}, загружено: {{ result.rows_ok }}, с ошибками: {{ result.rows_error }}.
+ <a href="{{ url_for('import_detail', import_id=result.import_id) }}">Открыть в журнале</a>
+</div>
+{% if result.errors %}<table class="errs"><tr><th>Строка</th><th>Ошибка</th></tr>
+{% for r, m in result.errors %}<tr><td>{{ r or '-' }}</td><td>{{ m }}</td></tr>{% endfor %}</table>{% endif %}
+{% endif %}
+{% endblock %}
