@@ -23,7 +23,7 @@
 python -m venv .venv
 .venv\Scripts\activate            # Windows (Linux: source .venv/bin/activate)
 pip install -r requirements.txt
-python -m supply_import.app       # открыть http://127.0.0.1:5000
+python -m supply_import.app       # или start.bat; открыть http://127.0.0.1:5000
 ```
 Путь к базе задаётся переменной окружения `SUPPLY_DB` (по умолчанию `supply.db`).
 Ключ сессии - переменной `SUPPLY_SECRET`. Файлы `*.db` и `*.log` в Git не попадают.
