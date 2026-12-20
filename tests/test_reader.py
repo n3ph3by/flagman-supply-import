@@ -31,7 +31,7 @@ def test_read_csv_cp1251_semicolon():
     ("n.pdf", b"%PDF", "только файлы"),
     ("n.xlsx", b"not a zip", "повреждён"),
     ("n.csv", "Колонка1;Колонка2\n1;2\n".encode(), "строка заголовков"),
-])
+], ids=["empty", "pdf", "broken_xlsx", "no_header"])
 def test_bad_files(name, data, msg):
     with pytest.raises(FileFormatError, match=msg):
         read_rows(name, data)

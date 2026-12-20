@@ -14,12 +14,12 @@ def row(**kw):
 @pytest.mark.parametrize("text,expected", [
     ("3 450,00", Decimal("3450.00")), ("189,9", Decimal("189.9")), ("1\u00a0200", Decimal("1200")),
     ("250 руб.", Decimal("250")), (7120, Decimal("7120")), (12.5, Decimal("12.5")),
-])
+], ids=["comma", "short", "nbsp", "rub", "int", "float"])
 def test_parse_decimal_formats(text, expected):
     assert parse_decimal(text) == expected
 
 
-@pytest.mark.parametrize("bad", [None, "", "двести", "12,5,3"])
+@pytest.mark.parametrize("bad", [None, "", "двести", "12,5,3"], ids=["none", "empty", "word", "two_commas"])
 def test_parse_decimal_rejects(bad):
     with pytest.raises(ValueError):
         parse_decimal(bad)
@@ -44,7 +44,8 @@ def test_valid_row_is_normalized():
     ("price", -1, "отрицательной"),
     ("price", "abc", "цена"),
     ("unit", "ящик", "единица измерения"),
-])
+], ids=["no_article", "bad_article", "no_name", "qty_zero", "qty_negative", "qty_too_big",
+        "price_negative", "price_text", "unknown_unit"])
 def test_invalid_values(field, value, message):
     clean, errs = validate_row(row(**{field: value}))
     assert clean is None
